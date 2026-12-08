@@ -154,3 +154,19 @@ button{border:0;}
 @media(max-width:1200px){.mlLayout{grid-template-columns:minmax(0,1fr) 260px;gap:18px}.mlChartPanel,.mlAudience,.mlMethod,.mlModelPanel{padding:22px}.mlStats .statTile strong{font-size:24px}}
 @media(max-width:1000px){.mlLayout{grid-template-columns:minmax(0,1fr)}.mlAside{grid-template-columns:1fr 1fr}.mlStats .statTile strong{font-size:28px}}
 @media(max-width:600px){.mlExperimentNotice{align-items:flex-start;flex-direction:column;gap:8px;padding:17px}.mlExperimentNotice p{font-size:11px}.mlChartPanel,.mlAudience,.mlMethod,.mlModelPanel{padding:20px}.mlAside{grid-template-columns:1fr}.mlLegend{gap:14px}.mlLegend label{margin-left:0}.mlLatest strong{font-size:18px}.mlChartPanel h2{font-size:16px;line-height:1.5}.mlComparison{min-height:150px}.mlStats .statTile strong{font-size:23px}}
+
+.themeToolbar{flex-wrap:wrap}
+.themeSearch{display:flex;align-items:center;gap:10px;flex:1 1 210px;min-width:0;padding:9px 12px;border:1px solid var(--line,#303035);border-radius:8px;background:var(--panel,#18181a);color:var(--muted)}
+.themeSearch:focus-within{border-color:var(--accent)}
+.themeSearch input{flex:1;min-width:0;outline:none;color:inherit}
+.themeToolbar button[aria-pressed="true"].softButton{border-color:var(--accent);color:var(--accent)}
+.themeGlyph{width:40px;height:40px;display:grid;place-items:center;flex:none;border:1px solid var(--line,#303035);border-radius:10px;color:var(--accent);background:#202028}
+.themeTitle{text-transform:capitalize}
+.themeNumbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.themeGames{margin-top:16px;padding-top:13px;border-top:1px solid var(--line,#303035)}
+.themeGames summary{cursor:pointer;color:var(--accent);font-size:12px}
+.themeGameRow{margin-top:8px}
+.themeReplayRow{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-top:1px solid var(--line,#303035);font-size:12px}
+.themeReplayRow>strong{color:var(--accent);font-size:22px}
+.themeReplayRow small{display:block;color:var(--muted);margin-top:4px}
+@media(max-width:560px){.themeNumbers{grid-template-columns:repeat(2,minmax(0,1fr))}.themeToolbar .segmented{flex-shrink:0}}
