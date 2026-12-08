@@ -158,7 +158,21 @@ export function buildDashboard(games, snapshots, metadata) {
       const growthPct = first && window.length > 1 && first.activePlayers > 0 ? (current.activePlayers - first.activePlayers) / first.activePlayers * 100 : null;
       return [hours, {growthPct, hoursUsed:score?.windowHoursUsed ?? 0, confidence:score?.confidence ?? 0, score:score?.score ?? 0, sparkline}];
     }));
-    return {...game,activePlayers:current?.activePlayers ?? null,visits:current?.visits ?? null,favorites:current?.favorites ?? null,likeRatio:current?.likeRatio ?? null,metrics,breakouts:signals.get(game.id)};
+    const daily = new Map();
+    const hoursSeen = new Set();
+    for (const sample of samples) {
+      const hour = sample.capturedAt.slice(0, 13);
+      if (hoursSeen.has(hour) || !finite(sample.activePlayers)) continue;
+      hoursSeen.add(hour);
+      const day = hour.slice(0, 10);
+      const tally = daily.get(day) ?? { sum: 0, hours: 0 };
+      tally.sum += sample.activePlayers;
+      tally.hours++;
+      daily.set(day, tally);
+    }
+    const dailyPlayers = Object.fromEntries([...daily].filter(([, tally]) => tally.hours >= 12)
+      .map(([day, tally]) => [day, Math.round(tally.sum / tally.hours)]));
+    return {...game,dailyPlayers,activePlayers:current?.activePlayers ?? null,visits:current?.visits ?? null,favorites:current?.favorites ?? null,likeRatio:current?.likeRatio ?? null,metrics,breakouts:signals.get(game.id)};
   });
   return { schemaVersion: 4, meta: metadata, ranges, games: details };
 }

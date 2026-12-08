@@ -46,7 +46,8 @@ try {
     }
     else enrichmentStorageWarning = `Enrichment cache unavailable (${result.error.code ?? 'unknown'}); run database/addEnrichment.sql.`;
   }
-  const tracked = database ? checked(await database.from('trendGames').select('id').order('lastSeenAt', { ascending: false }).limit(config.maxTrackedGames), 'Read tracked games') : [];
+  const tracked = database ? checked(await database.from('trendGames').select('id,firstSeenAt').order('lastSeenAt', { ascending: false }).limit(config.maxTrackedGames), 'Read tracked games') : [];
+  const firstSeenById = new Map(tracked.map(game => [game.id, game.firstSeenAt]));
   const seeds = (config.seedUniverseIds ?? []).map(normalizeUniverseId).filter(Boolean);
   let discovered = [];
   let discoveryWarning = null;
@@ -126,7 +127,14 @@ try {
     dashboardDatabaseDays:config.dashboardDatabaseDays??14,archiveDays:archived.archiveDays,archiveRowsRead:archived.archiveRowsRead,archivesRead:archived.archivesRead,
     discoveryWarning, votesWarning, enrichmentStorageReady, enrichmentWarnings: enriched.warnings,
     enrichmentStorageWarning, sampleScope: 'Tracked chart games, configured seeds, and cached recommendations; not all Roblox experiences.' };
-  const dashboard = buildDashboard(enriched.games, [...currentSamples, ...history.samples], meta);
+  if (database) {
+    const missing = games.filter(game => !firstSeenById.has(game.id)).map(game => game.id);
+    for (let index = 0; index < missing.length; index += 100) {
+      const rows = checked(await database.from('trendGames').select('id,firstSeenAt').in('id', missing.slice(index, index + 100)), 'Read game discovery dates');
+      for (const row of rows) firstSeenById.set(row.id, row.firstSeenAt);
+    }
+  }
+  const dashboard = buildDashboard(enriched.games.map(game => ({...game,firstSeenAt:firstSeenById.get(game.id)})), [...currentSamples, ...history.samples], meta);
   const output = new URL('../public/data/', import.meta.url);
   await mkdir(output, { recursive: true });
   await writeFile(new URL('dashboard.json', output), JSON.stringify(dashboard));

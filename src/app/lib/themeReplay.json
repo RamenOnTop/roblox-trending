@@ -1,0 +1,19 @@
+{
+  "firstDay": "2026-10-02",
+  "lastDay": "2026-12-07",
+  "observations": 3166514,
+  "outcomes": [
+    {
+      "horizon": 3,
+      "scored": 343,
+      "held": 79,
+      "medianDaysToPeak": 2
+    },
+    {
+      "horizon": 7,
+      "scored": 331,
+      "held": 71,
+      "medianDaysToPeak": 5
+    }
+  ]
+}

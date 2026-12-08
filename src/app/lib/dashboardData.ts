@@ -8,6 +8,7 @@ export type BreakoutSignal = {
 export type RelatedGame = {id:string;name:string;rootPlaceId:string|null};
 export type Badge = {id:string;name:string;description:string;enabled:boolean;awardedCount:number|null;pastDayAwardedCount:number|null};
 export type Game = {
+  dailyPlayers?:Record<string,number>;firstSeenAt?:string;
   id:string;name:string;creator:string;creatorType?:string;rootPlaceId:string|null;description:string;
   genreL1:string|null;genreL2:string|null;activePlayers:number|null;visits?:number|null;favorites?:number|null;likeRatio?:number|null;
   createdAt?:string;updatedAt?:string;metrics?:Record<string,GameMetric>;breakouts?:Record<string,BreakoutSignal>;
