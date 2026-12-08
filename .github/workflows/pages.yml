@@ -1,8 +1,6 @@
 name: Collect Roblox data and deploy Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       rebuildHistory:
@@ -99,10 +97,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .pagesBuild/out
+          retention-days: 14
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     needs: build
+    concurrency:
+      group: robloxPagesPublish
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
